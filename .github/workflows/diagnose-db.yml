@@ -1,0 +1,76 @@
+name: Diagnóstico do banco (somente leitura)
+
+# Workflow temporário: descobre para onde o secret DATABASE_URL aponta
+# (host, provedor, versão, bancos, permissões do usuário) para planejar o
+# banco do app ZAP no mesmo servidor. Nunca imprime a senha e só roda
+# consultas de leitura. Pode ser apagado depois.
+
+on:
+  push:
+    branches: ['ccr-addd45a6-bji7sd']
+    paths: ['.github/workflows/diagnose-db.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Destino da connection string (sem senha)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import os, socket
+          from urllib.parse import urlparse
+          u = urlparse(os.environ["DATABASE_URL"])
+          print("### Conexão")
+          print(f"- esquema: `{u.scheme}`")
+          print(f"- host: `{u.hostname}`")
+          print(f"- porta: `{u.port or 5432}`")
+          print(f"- banco: `{u.path.lstrip('/')}`")
+          print(f"- usuário: `{u.username}`")
+          print(f"- parâmetros: `{u.query or '(nenhum)'}`")
+          try:
+              ips = sorted({a[4][0] for a in socket.getaddrinfo(u.hostname, None)})
+              print(f"- IPs: `{', '.join(ips)}`")
+              with open(os.environ["GITHUB_ENV"], "a") as f:
+                  f.write(f"DB_IP={ips[0]}\n")
+          except Exception as e:
+              print(f"- DNS falhou: {e}")
+          PY
+
+      - name: Dono do IP (RDAP)
+        run: |
+          set -uo pipefail
+          [ -n "${DB_IP:-}" ] || exit 0
+          {
+            echo "### Dono do IP"
+            echo "- rDNS: \`$(dig +short -x "$DB_IP" | head -1)\`"
+            curl -fsSL "https://rdap.org/ip/$DB_IP" \
+              | python3 -c 'import json,sys; d=json.load(sys.stdin); print("- rede: `%s` / `%s`" % (d.get("name"), d.get("handle")))' \
+              || echo "- RDAP indisponível"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Consultas de leitura no Postgres
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          PGCONNECT_TIMEOUT: '20'
+          PGOPTIONS: '-c default_transaction_read_only=on'
+        run: |
+          set -euo pipefail
+          q() { psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -tAc "$1"; }
+          {
+            echo "### Servidor"
+            echo "- versão: \`$(q 'show server_version')\`"
+            echo "- banco/usuário atual: \`$(q "select current_database()||' / '||current_user")\`"
+            echo "- IP visto pelo servidor: \`$(q "select coalesce(host(inet_server_addr()),'(socket)')")\`"
+            echo "- SSL nesta conexão: \`$(q "select coalesce((select ssl::text from pg_stat_ssl where pid=pg_backend_pid()),'?')")\`"
+            echo "- permissões do usuário: \`$(q "select 'superuser='||rolsuper||' createdb='||rolcreatedb||' createrole='||rolcreaterole from pg_roles where rolname=current_user")\`"
+            echo "- bancos no servidor: \`$(q "select string_agg(datname, ', ' order by datname) from pg_database where not datistemplate")\`"
+            echo "- tabelas em public: \`$(q "select count(*) from information_schema.tables where table_schema='public'")\`"
+            echo "- tamanho do banco: \`$(q 'select pg_size_pretty(pg_database_size(current_database()))')\`"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
