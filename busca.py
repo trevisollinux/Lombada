@@ -4,7 +4,7 @@ Lombada — scoring, deduplicação e orquestração da busca.
 import json
 import concurrent.futures as _fut
 from difflib import SequenceMatcher
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from sqlmodel import select, Session
 
@@ -31,7 +31,10 @@ def _cache_get(q: str, s: Session, minutos: int = 1440):
     ).first()
     if not row:
         return None
-    if datetime.utcnow() - row.criado_em > timedelta(minutes=minutos):
+    criado_em = row.criado_em
+    if criado_em.tzinfo is None:
+        criado_em = criado_em.replace(tzinfo=timezone.utc)
+    if datetime.now(timezone.utc) - criado_em > timedelta(minutes=minutos):
         return None
     try:
         payload = json.loads(row.resultados_json)

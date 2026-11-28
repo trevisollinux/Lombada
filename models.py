@@ -10,8 +10,10 @@ from sqlmodel import SQLModel, Field, UniqueConstraint, CheckConstraint, create_
 
 # ─── config ───────────────────────────────────────────────
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///lombada.db")
-if DATABASE_URL.startswith("postgres://"):
-    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+if DATABASE_URL.startswith(("postgres://", "postgresql://")):
+    DATABASE_URL = "postgresql+psycopg2://" + DATABASE_URL.split("://", 1)[1]
+
+
 def _int_env(nome: str, padrao: int) -> int:
     try:
         return max(1, int(os.getenv(nome, str(padrao))))
