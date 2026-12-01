@@ -1,6 +1,7 @@
 fastapi
 uvicorn[standard]
-sqlmodel
+# O banco e os modelos existentes usam datas UTC sem fuso.
+sqlmodel==0.0.44
 httpx
 bcrypt
 itsdangerous
