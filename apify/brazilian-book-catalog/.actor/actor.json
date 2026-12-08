@@ -49,5 +49,6 @@
     "build": "latest",
     "timeoutSecs": 3600,
     "memoryMbytes": 1024
-  }
+  },
+  "output": "./output_schema.json"
 }
