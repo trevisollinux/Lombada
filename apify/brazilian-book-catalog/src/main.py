@@ -58,7 +58,7 @@ async def main() -> None:
             return
 
         Actor.log.info(f"Scraping {len(targets)} publisher site(s), up to {limit} books each.")
-        scraper = Scraper(interval=interval, log=Actor.log.debug)
+        scraper = Scraper(interval=interval, log=Actor.log.info)
         seen: set[str] = set()
         total = 0
         summary = []
