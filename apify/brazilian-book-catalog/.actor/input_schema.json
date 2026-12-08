@@ -1,0 +1,54 @@
+{
+  "title": "Brazilian Book Catalog Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "publishers": {
+      "title": "Publishers",
+      "type": "array",
+      "description": "Publisher names or slugs to scrape (partial match, accents ignored), e.g. \"Intrínseca\", \"ubu\", \"panini\". Leave empty to scrape every built-in publisher (filtered by category if set).",
+      "editor": "stringList",
+      "prefill": ["Intrínseca", "Ubu"]
+    },
+    "categories": {
+      "title": "Categories",
+      "type": "array",
+      "description": "Only scrape built-in publishers in these segments.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["trade_interesse_geral", "independente", "quadrinhos_cultura_pop", "infantil_juvenil", "educacional_didatico", "academico_universitario", "tecnico_profissional"],
+        "enumTitles": ["Trade / general interest", "Independent", "Comics & pop culture", "Children & young adult", "Educational / textbooks", "Academic / university presses", "Technical & professional (law, medicine…)"]
+      }
+    },
+    "customSites": {
+      "title": "Custom sites",
+      "type": "array",
+      "description": "Extra bookstore or publisher sites to scrape (homepage URL). Works best with Shopify and VTEX stores, or sites with a sitemap and JSON-LD product data.",
+      "editor": "requestListSources"
+    },
+    "maxBooksPerPublisher": {
+      "title": "Max books per publisher",
+      "type": "integer",
+      "description": "Stop after this many books from each site.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "requestIntervalSecs": {
+      "title": "Delay between requests (seconds)",
+      "type": "number",
+      "description": "Politeness delay between requests to the same site.",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 30,
+      "editor": "number"
+    },
+    "dedupeByIsbn": {
+      "title": "Remove duplicates",
+      "type": "boolean",
+      "description": "Skip books already seen in this run (by ISBN, or title + publisher when there is no ISBN).",
+      "default": true
+    }
+  }
+}

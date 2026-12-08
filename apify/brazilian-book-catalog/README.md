@@ -1,0 +1,62 @@
+# Brazilian Book Catalog Scraper
+
+Get clean, structured book metadata straight from the **official websites of 90+ Brazilian publishers**: title, author, ISBN, publisher, publication year, cover image URL and product page.
+
+Use it to build or enrich a book database, monitor publishers' catalogs, feed a bookstore or reading app, or do market research on the Brazilian book market.
+
+## What you get
+
+| Field | Example |
+|---|---|
+| `title` | *Torto Arado* |
+| `author` | Itamar Vieira Junior |
+| `isbn` | 9786580309313 |
+| `publisher` | Todavia |
+| `year` | 2019 |
+| `coverUrl` | link to the cover image |
+| `url` | the book's page on the publisher's site |
+| `sourcePublisher` / `sourcePublisherSlug` | which built-in publisher the record came from |
+| `category` | publisher segment (trade, independent, comics, children, educational, academic, technical) |
+| `platform` | how the data was obtained (`shopify`, `vtex` or `sitemap`) |
+
+Export as JSON, CSV, Excel or via the Apify API.
+
+## Built-in publishers
+
+95 publishers across seven segments, including Companhia das Letras, Intrínseca, Todavia, Sextante, Editora 34, Autêntica, Ubu, Nova Fronteira, Planeta, LeYa, Panini, Pipoca & Nanquim, JBC, NewPOP, Devir, Ática, Scipione, Moderna, FTD, Melhoramentos, Manole, Juspodivm, Saraiva, Editora Unicamp, Editora UnB, Editora Fiocruz and many independent presses.
+
+Pick them by name (`publishers`), by segment (`categories`), or leave both empty to scrape them all.
+
+You can also add **any other bookstore or publisher site** in `customSites`. It works best with Shopify and VTEX stores, or sites that publish a sitemap and JSON-LD product data.
+
+## How it works
+
+The scraper doesn't depend on fragile HTML selectors. For each site it tries the data layer the store already exposes, in order of reliability:
+
+1. **Shopify** product feed
+2. **VTEX** public catalog search
+3. **Sitemap + JSON-LD / Open Graph** on each book page
+
+It respects `robots.txt`, waits between requests (configurable) and only collects factual metadata. Cover images are linked, not downloaded.
+
+## Input example
+
+```json
+{
+  "publishers": ["Intrínseca", "Ubu"],
+  "maxBooksPerPublisher": 200
+}
+```
+
+```json
+{
+  "categories": ["quadrinhos_cultura_pop"],
+  "maxBooksPerPublisher": 500
+}
+```
+
+## Notes
+
+- Publisher websites change. Some sites may return fewer fields (for example no ISBN) or temporarily no results. A per-publisher summary of each run is saved in the key-value store under `SUMMARY`.
+- ISBNs are normalised to ISBN-13/ISBN-10 digits. Duplicates within a run are removed by default.
+- Missing a publisher you need? Open an issue on the Actor page and it can be added.

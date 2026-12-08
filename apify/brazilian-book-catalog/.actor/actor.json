@@ -1,0 +1,31 @@
+{
+  "actorSpecification": 1,
+  "name": "brazilian-book-catalog-scraper",
+  "title": "Brazilian Book Catalog Scraper",
+  "description": "Extract book metadata (title, author, ISBN, publisher, year, cover URL) from the official websites of 90+ Brazilian publishers, or from any Shopify/VTEX bookstore you point it at.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Books",
+          "transformation": {
+            "fields": ["title", "author", "isbn", "publisher", "year", "coverUrl", "url", "sourcePublisher", "category", "platform"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "coverUrl": { "label": "Cover", "format": "image" },
+              "url": { "label": "Page", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
