@@ -8,7 +8,10 @@
       "type": "array",
       "description": "Publisher names or slugs to scrape (partial match, accents ignored), e.g. \"Intrínseca\", \"ubu\", \"panini\". Leave empty to scrape every built-in publisher (filtered by category if set).",
       "editor": "stringList",
-      "prefill": ["Intrínseca", "Ubu"]
+      "prefill": [
+        "Intrínseca",
+        "Ubu"
+      ]
     },
     "categories": {
       "title": "Categories",
@@ -17,8 +20,24 @@
       "editor": "select",
       "items": {
         "type": "string",
-        "enum": ["trade_interesse_geral", "independente", "quadrinhos_cultura_pop", "infantil_juvenil", "educacional_didatico", "academico_universitario", "tecnico_profissional"],
-        "enumTitles": ["Trade / general interest", "Independent", "Comics & pop culture", "Children & young adult", "Educational / textbooks", "Academic / university presses", "Technical & professional (law, medicine…)"]
+        "enum": [
+          "trade_interesse_geral",
+          "independente",
+          "quadrinhos_cultura_pop",
+          "infantil_juvenil",
+          "educacional_didatico",
+          "academico_universitario",
+          "tecnico_profissional"
+        ],
+        "enumTitles": [
+          "Trade / general interest",
+          "Independent",
+          "Comics & pop culture",
+          "Children & young adult",
+          "Educational / textbooks",
+          "Academic / university presses",
+          "Technical & professional (law, medicine…)"
+        ]
       }
     },
     "customSites": {
@@ -49,6 +68,12 @@
       "type": "boolean",
       "description": "Skip books already seen in this run (by ISBN, or title + publisher when there is no ISBN).",
       "default": true
+    },
+    "debugLog": {
+      "title": "Debug log",
+      "type": "boolean",
+      "description": "Print the scraper's detailed log for each publisher.",
+      "default": false
     }
   }
 }

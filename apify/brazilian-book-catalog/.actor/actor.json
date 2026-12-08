@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "brazilian-book-catalog-scraper",
   "title": "Brazilian Book Catalog Scraper",
-  "description": "Extract book metadata (title, author, ISBN, publisher, year, cover URL) from the official websites of 90+ Brazilian publishers, or from any Shopify/VTEX bookstore you point it at.",
+  "description": "Extract book metadata (title, author, ISBN, publisher, year, cover URL) from the official websites of 100+ Brazilian publishers, or from any Shopify/VTEX bookstore you point it at.",
   "version": "1.0",
   "buildTag": "latest",
   "input": "./input_schema.json",

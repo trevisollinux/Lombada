@@ -1,6 +1,6 @@
 # Brazilian Book Catalog Scraper
 
-Get clean, structured book metadata straight from the **official websites of 90+ Brazilian publishers**: title, author, ISBN, publisher, publication year, cover image URL and product page.
+Get clean, structured book metadata straight from the **official websites of 100+ Brazilian publishers**: title, author, ISBN, publisher, publication year, cover image URL and product page.
 
 Use it to build or enrich a book database, monitor publishers' catalogs, feed a bookstore or reading app, or do market research on the Brazilian book market.
 
@@ -23,7 +23,7 @@ Export as JSON, CSV, Excel or via the Apify API.
 
 ## Built-in publishers
 
-95 publishers across seven segments, including Companhia das Letras, Intrínseca, Todavia, Sextante, Editora 34, Autêntica, Ubu, Nova Fronteira, Planeta, LeYa, Panini, Pipoca & Nanquim, JBC, NewPOP, Devir, Ática, Scipione, Moderna, FTD, Melhoramentos, Manole, Juspodivm, Saraiva, Editora Unicamp, Editora UnB, Editora Fiocruz and many independent presses.
+115 publishers across seven segments, including Companhia das Letras, Intrínseca, Todavia, Sextante, Editora 34, Autêntica, Ubu, Nova Fronteira, Planeta, LeYa, Rocco, Record, DarkSide, Boitempo, Carambaia, Antofágica, L&PM, Panini, Pipoca & Nanquim, JBC, NewPOP, Devir, Ática, Scipione, Moderna, FTD, Melhoramentos, Manole, Juspodivm, Saraiva, Edusp, Unesp, Editora Unicamp, Editora UFMG, Editora UnB, Editora Fiocruz and many independent presses.
 
 Pick them by name (`publishers`), by segment (`categories`), or leave both empty to scrape them all.
 
@@ -36,6 +36,7 @@ The scraper doesn't depend on fragile HTML selectors. For each site it tries the
 1. **Shopify** product feed
 2. **VTEX** public catalog search
 3. **Sitemap + JSON-LD / Open Graph** on each book page
+4. **Site crawl** from the home page as a last resort, plus site-specific collectors for publishers that need them
 
 It respects `robots.txt`, waits between requests (configurable) and only collects factual metadata. Cover images are linked, not downloaded.
 
