@@ -15,17 +15,39 @@
         "overview": {
           "title": "Books",
           "transformation": {
-            "fields": ["title", "author", "isbn", "publisher", "year", "coverUrl", "url", "sourcePublisher", "category", "platform"]
+            "fields": [
+              "title",
+              "author",
+              "isbn",
+              "publisher",
+              "year",
+              "coverUrl",
+              "url",
+              "sourcePublisher",
+              "category",
+              "platform"
+            ]
           },
           "display": {
             "component": "table",
             "properties": {
-              "coverUrl": { "label": "Cover", "format": "image" },
-              "url": { "label": "Page", "format": "link" }
+              "coverUrl": {
+                "label": "Cover",
+                "format": "image"
+              },
+              "url": {
+                "label": "Page",
+                "format": "link"
+              }
             }
           }
         }
       }
     }
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 1024
   }
 }

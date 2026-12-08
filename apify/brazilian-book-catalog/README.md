@@ -59,5 +59,6 @@ It respects `robots.txt`, waits between requests (configurable) and only collect
 ## Notes
 
 - Publisher websites change. Some sites may return fewer fields (for example no ISBN) or temporarily no results. A per-publisher summary of each run is saved in the key-value store under `SUMMARY`.
+- Runs take roughly 1–2 seconds per book per publisher, because the scraper waits between requests to be polite to the sites. Scraping every publisher with a high limit can take hours; raise the run timeout accordingly.
 - ISBNs are normalised to ISBN-13/ISBN-10 digits. Duplicates within a run are removed by default.
 - Missing a publisher you need? Open an issue on the Actor page and it can be added.

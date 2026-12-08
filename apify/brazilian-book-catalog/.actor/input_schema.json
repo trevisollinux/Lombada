@@ -9,8 +9,7 @@
       "description": "Publisher names or slugs to scrape (partial match, accents ignored), e.g. \"Intrínseca\", \"ubu\", \"panini\". Leave empty to scrape every built-in publisher (filtered by category if set).",
       "editor": "stringList",
       "prefill": [
-        "Intrínseca",
-        "Ubu"
+        "Intrínseca"
       ]
     },
     "categories": {
@@ -52,7 +51,8 @@
       "description": "Stop after this many books from each site.",
       "default": 100,
       "minimum": 1,
-      "maximum": 10000
+      "maximum": 10000,
+      "prefill": 20
     },
     "requestIntervalSecs": {
       "title": "Delay between requests (seconds)",
