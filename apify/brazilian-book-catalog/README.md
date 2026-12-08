@@ -6,13 +6,13 @@ Use it to build or enrich a book database, monitor publishers' catalogs, feed a 
 
 ## What you get
 
-| Field | Example |
+| Field | Description |
 |---|---|
-| `title` | *Torto Arado* |
-| `author` | Itamar Vieira Junior |
-| `isbn` | 9786580309313 |
-| `publisher` | Todavia |
-| `year` | 2019 |
+| `title` | book title |
+| `author` | author name, when the site provides it |
+| `isbn` | ISBN-13 or ISBN-10, digits only |
+| `publisher` | publisher name |
+| `year` | publication year |
 | `coverUrl` | link to the cover image |
 | `url` | the book's page on the publisher's site |
 | `sourcePublisher` / `sourcePublisherSlug` | which built-in publisher the record came from |
